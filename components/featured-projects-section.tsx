@@ -4,13 +4,14 @@ type Project = {
   number: string;
   name: string;
   description: string;
-  technologies: string[];
+  technologies?: string[];
   features: string[];
   image?: {
     src: string;
     alt: string;
   };
   liveDemoUrl?: string;
+  liveDemoButton?: boolean;
 };
 
 const projects: Project[] = [
@@ -75,6 +76,25 @@ const projects: Project[] = [
     },
     liveDemoUrl: "https://maharaja.softworica.com/",
   },
+  {
+    number: "04",
+    name: "CineGo – Movie Ticket Booking",
+    description:
+      "A Nepali movie ticket booking platform where audiences can discover films, choose a cinema and seats, and receive digital tickets after booking.",
+    features: [
+      "Browse now-playing and upcoming movies",
+      "Choose cinema branches and preferred seats",
+      "Pay securely with eSewa, Khalti, or card",
+      "Receive instant QR-code tickets",
+      "Book in English or Nepali",
+    ],
+    image: {
+      src: "/cinego-screenshot.png",
+      alt: "Screenshot of the CineGo movie ticket booking homepage",
+    },
+    liveDemoUrl: "https://cinego.softworica.com/",
+    liveDemoButton: true,
+  },
 ];
 
 export function FeaturedProjectsSection() {
@@ -135,16 +155,18 @@ export function FeaturedProjectsSection() {
                 <p className="text-xs tracking-[0.15em] text-muted">{project.number}</p>
                 <h3 className="mt-2 text-lg font-medium leading-snug">{project.name}</h3>
                 <p className="mt-3 text-sm leading-6 text-muted">{project.description}</p>
-                <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies and focus">
-                  {project.technologies.map((technology) => (
-                    <li
-                      key={technology}
-                      className="rounded-sm border border-accent/30 bg-highlight/60 px-2 py-1 text-xs font-medium text-accent-hover"
-                    >
-                      {technology}
-                    </li>
-                  ))}
-                </ul>
+                {project.technologies?.length ? (
+                  <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies and focus">
+                    {project.technologies.map((technology) => (
+                      <li
+                        key={technology}
+                        className="rounded-sm border border-accent/30 bg-highlight/60 px-2 py-1 text-xs font-medium text-accent-hover"
+                      >
+                        {technology}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 <details className="group/details mt-auto pt-5">
                   <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline">
                     View Project <span aria-hidden="true">+</span>
@@ -160,7 +182,11 @@ export function FeaturedProjectsSection() {
                     href={project.liveDemoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex w-fit items-center text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:outline"
+                    className={`mt-3 inline-flex w-fit items-center text-sm font-medium transition-colors focus-visible:outline ${
+                      project.liveDemoButton
+                        ? "rounded-sm bg-accent px-4 py-2 text-white hover:bg-accent-hover"
+                        : "text-accent hover:text-accent-hover"
+                    }`}
                   >
                     Live Demo <span aria-hidden="true" className="ml-1">↗</span>
                   </a>
