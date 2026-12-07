@@ -145,7 +145,7 @@ function RepositoryCard({ repository }: { repository: GitHubRepository }) {
       href={repository.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex min-h-32 flex-col rounded-xl border border-white/10 bg-white/[0.04] p-3 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-white sm:p-4"
+      className="group flex min-h-28 flex-col rounded-xl border border-white/10 bg-white/[0.04] p-3 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-white sm:p-4"
     >
       <div className="flex items-start justify-between gap-3">
         <h4 className="break-all font-semibold text-white transition-colors group-hover:text-[#b7d9bb]">
@@ -239,9 +239,9 @@ export function GitHubActivitySection() {
     <section
       id="github"
       aria-labelledby="github-title"
-      className="section-wrap max-w-6xl py-10 sm:py-14"
+      className="section-wrap max-w-5xl py-8 sm:py-12"
     >
-      <div className="mb-7 flex flex-col justify-between gap-4 sm:mb-9 sm:flex-row sm:items-end">
+      <div className="mb-6 flex flex-col justify-between gap-4 sm:mb-8 sm:flex-row sm:items-end">
         <div>
           <p className="eyebrow">02 / Open source</p>
           <h2 id="github-title" className="section-title">
@@ -254,7 +254,7 @@ export function GitHubActivitySection() {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-[1.5rem] bg-[#202b28] p-4 shadow-xl shadow-ink/10 sm:rounded-[1.75rem] sm:p-5 lg:p-6">
+      <div className="overflow-hidden rounded-[1.5rem] bg-[#202b28] p-4 shadow-xl shadow-ink/10 sm:rounded-[1.75rem] sm:p-4 lg:p-5">
         {isLoading ? (
           <div
             className="space-y-4"
@@ -291,7 +291,7 @@ export function GitHubActivitySection() {
             </button>
           </div>
         ) : profile ? (
-          <div className="space-y-4">
+          <div className="space-y-3">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div className="flex min-w-0 items-center gap-3">
                 <Image
