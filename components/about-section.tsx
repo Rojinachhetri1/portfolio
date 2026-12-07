@@ -86,28 +86,6 @@ export function AboutSection() {
               </span>
             </div>
           </div>
-
-          <div className="profile-enter-delayed relative mx-auto w-full max-w-md md:max-w-none">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-3 rotate-3 rounded-[2rem] border border-accent/20 bg-highlight/70"
-            />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-line bg-paper shadow-xl shadow-ink/10">
-              <Image
-                src="/rojina-chhetri-photo.jpg"
-                alt="Portrait of Rojina Chhetri"
-                fill
-                sizes="(max-width: 768px) 85vw, 38vw"
-                className="object-cover transition-transform duration-700 hover:scale-[1.03]"
-              />
-            </div>
-            <div className="absolute -bottom-4 left-4 rounded-xl border border-line bg-paper/95 px-4 py-3 shadow-lg backdrop-blur sm:left-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.13em] text-accent-hover">
-                Learning by building
-              </p>
-              <p className="mt-1 text-sm text-ink">Web · Software · ML</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
