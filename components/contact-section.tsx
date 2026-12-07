@@ -35,7 +35,7 @@ export function ContactSection() {
       className="section-wrap grid gap-10 pt-12 pb-20 sm:pt-16 sm:pb-28 md:grid-cols-[0.8fr_1.2fr] md:gap-20"
     >
       <div>
-        <p className="eyebrow">04 / Contact</p>
+        <p className="eyebrow">05 / Contact</p>
         <h2 id="contact-title" className="section-title">
           Let&apos;s Connect
         </h2>

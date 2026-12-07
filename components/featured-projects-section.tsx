@@ -107,7 +107,7 @@ export function FeaturedProjectsSection() {
       <div className="section-wrap">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <p className="eyebrow">03 / Selected work</p>
+            <p className="eyebrow">04 / Selected work</p>
             <h2 id="projects-title" className="section-title">
               Some Things I&apos;ve Built
             </h2>

@@ -30,7 +30,7 @@ export function SkillsSection() {
       className="section-wrap pt-12 pb-20 sm:pt-16 sm:pb-28"
     >
       <div className="max-w-2xl">
-        <p className="eyebrow">02 / Skills</p>
+        <p className="eyebrow">03 / Skills</p>
         <h2 id="skills-title" className="section-title">
           Tools I Work With
         </h2>
