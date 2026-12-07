@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, Github, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin, MapPin } from "lucide-react";
 import Image from "next/image";
 
 const profileDetails = [
@@ -68,6 +68,16 @@ export function AboutSection() {
               >
                 <Github aria-hidden="true" size={17} />
                 GitHub
+                <ArrowUpRight aria-hidden="true" size={15} />
+              </a>
+              <a
+                href="https://www.linkedin.com/feed/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-line bg-paper/75 px-5 text-sm font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent-hover"
+              >
+                <Linkedin aria-hidden="true" size={17} />
+                LinkedIn
                 <ArrowUpRight aria-hidden="true" size={15} />
               </a>
               <span className="inline-flex min-h-10 items-center gap-2 px-1 text-sm text-muted">

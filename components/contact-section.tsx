@@ -57,23 +57,23 @@ export function ContactSection() {
           <li>
             <a
               className="inline-flex min-h-10 items-center gap-3 text-muted transition-colors hover:text-accent-hover"
-              href="https://github.com/"
+              href="https://github.com/Rojinachhetri1"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <Github aria-hidden="true" size={17} />
-              GitHub profile <span className="text-xs">(replace profile URL)</span>
+              GitHub profile
             </a>
           </li>
           <li>
             <a
               className="inline-flex min-h-10 items-center gap-3 text-muted transition-colors hover:text-accent-hover"
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/feed/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <Linkedin aria-hidden="true" size={17} />
-              LinkedIn profile <span className="text-xs">(replace profile URL)</span>
+              LinkedIn
             </a>
           </li>
           <li className="inline-flex min-h-10 items-center gap-3 text-muted">

@@ -44,23 +44,22 @@ export function HeroSection() {
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
           <a
             className="inline-flex min-h-10 items-center gap-2 transition-colors hover:text-accent-hover"
-            href="https://github.com/"
+            href="https://github.com/Rojinachhetri1"
             target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub (replace with Rojina Chhetri's profile)"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
           >
             <Github aria-hidden="true" size={17} /> GitHub
           </a>
           <a
             className="inline-flex min-h-10 items-center gap-2 transition-colors hover:text-accent-hover"
-            href="https://www.linkedin.com/"
+            href="https://www.linkedin.com/feed/"
             target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn (replace with Rojina Chhetri's profile)"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
           >
             <Linkedin aria-hidden="true" size={17} /> LinkedIn
           </a>
-          <span className="text-xs text-muted">Update profile links before publishing</span>
         </div>
       </div>
       <div className="relative min-h-[19rem] overflow-hidden rounded-sm border border-line md:min-h-[27rem]">
