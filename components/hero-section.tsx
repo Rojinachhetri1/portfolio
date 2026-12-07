@@ -1,4 +1,4 @@
-import { ArrowDownRight, Download, Github, Linkedin, Plus } from "lucide-react";
+import { ArrowDownRight, Download, Github, Linkedin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -63,32 +63,15 @@ export function HeroSection() {
         </div>
       </div>
       <div className="relative mx-auto w-full max-w-md md:max-w-none">
-        <div
-          aria-hidden="true"
-          className="absolute -inset-3 rotate-3 rounded-[2rem] border border-accent/20 bg-highlight/70"
+        <Image
+          src="/rojina-profile-card.png"
+          alt="Rojina Chhetri's profile portrait card"
+          width={747}
+          height={983}
+          sizes="(max-width: 768px) 85vw, 38vw"
+          className="h-auto w-full rounded-xl shadow-xl shadow-ink/10"
+          priority
         />
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-line bg-paper shadow-xl shadow-ink/10">
-          <Image
-            src="/rojina-chhetri-photo.jpg"
-            alt="Portrait of Rojina Chhetri"
-            fill
-            sizes="(max-width: 768px) 85vw, 38vw"
-            className="object-cover"
-            priority
-          />
-          <Plus
-            aria-hidden="true"
-            size={30}
-            strokeWidth={2}
-            className="absolute left-6 top-24 text-cyan-300 drop-shadow-sm"
-          />
-        </div>
-        <div className="absolute -bottom-4 left-4 rounded-xl border border-line bg-paper/95 px-4 py-3 shadow-lg backdrop-blur sm:left-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.13em] text-accent-hover">
-            Learning by building
-          </p>
-          <p className="mt-1 text-sm text-ink">Web · Software · ML</p>
-        </div>
       </div>
     </section>
   );
