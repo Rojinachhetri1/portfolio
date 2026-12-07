@@ -239,7 +239,7 @@ export function GitHubActivitySection() {
     <section
       id="github"
       aria-labelledby="github-title"
-      className="section-wrap py-16 sm:py-24"
+      className="section-wrap py-12 sm:py-16"
     >
       <div className="mb-9 flex flex-col justify-between gap-5 sm:mb-12 sm:flex-row sm:items-end">
         <div>
@@ -274,7 +274,7 @@ export function GitHubActivitySection() {
           </div>
         ) : error && !data ? (
           <div
-            className="flex flex-col items-start gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-6 text-white sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col items-start gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-white sm:flex-row sm:items-center sm:justify-between"
             role="alert"
           >
             <p className="inline-flex items-start gap-3 text-sm leading-6 text-white/75">
