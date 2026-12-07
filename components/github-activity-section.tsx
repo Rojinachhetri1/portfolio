@@ -61,12 +61,12 @@ function StatCard({
   icon: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] sm:p-5">
+    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] sm:p-4">
       <div className="flex items-center justify-between gap-3 text-white/60">
         <span className="text-xs font-medium sm:text-sm">{label}</span>
         {icon}
       </div>
-      <p className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+      <p className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">
         {typeof value === "number" ? value.toLocaleString() : value}
       </p>
     </div>
@@ -81,10 +81,10 @@ function ContributionCalendar({
   const weeks = groupByWeek(contributions.days);
 
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-2xl font-semibold tracking-tight text-white">
+          <p className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
             {contributions.total.toLocaleString()}
           </p>
           <p className="mt-1 text-sm text-white/60">public contributions in the last year</p>
@@ -95,7 +95,7 @@ function ContributionCalendar({
         </span>
       </div>
 
-      <div className="mt-6 overflow-x-auto pb-2">
+      <div className="mt-4 overflow-x-auto pb-1">
         <div
           role="grid"
           aria-label={`Contribution calendar showing ${contributions.total} public contributions in the last year`}
@@ -145,7 +145,7 @@ function RepositoryCard({ repository }: { repository: GitHubRepository }) {
       href={repository.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex min-h-36 flex-col rounded-xl border border-white/10 bg-white/[0.04] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-white sm:p-5"
+      className="group flex min-h-32 flex-col rounded-xl border border-white/10 bg-white/[0.04] p-3 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-white sm:p-4"
     >
       <div className="flex items-start justify-between gap-3">
         <h4 className="break-all font-semibold text-white transition-colors group-hover:text-[#b7d9bb]">
@@ -157,10 +157,10 @@ function RepositoryCard({ repository }: { repository: GitHubRepository }) {
           className="shrink-0 text-white/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
         />
       </div>
-      <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-white/55">
+      <p className="mt-1 line-clamp-2 flex-1 text-sm leading-5 text-white/55">
         {repository.description || "No description provided."}
       </p>
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/55">
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/55">
         <span className="inline-flex items-center gap-1.5">
           <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#9aab9c]" />
           {repository.language || "Language not specified"}
@@ -239,9 +239,9 @@ export function GitHubActivitySection() {
     <section
       id="github"
       aria-labelledby="github-title"
-      className="section-wrap py-12 sm:py-16"
+      className="section-wrap max-w-6xl py-10 sm:py-14"
     >
-      <div className="mb-9 flex flex-col justify-between gap-5 sm:mb-12 sm:flex-row sm:items-end">
+      <div className="mb-7 flex flex-col justify-between gap-4 sm:mb-9 sm:flex-row sm:items-end">
         <div>
           <p className="eyebrow">02 / Open source</p>
           <h2 id="github-title" className="section-title">
@@ -254,19 +254,19 @@ export function GitHubActivitySection() {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-[1.5rem] bg-[#202b28] p-4 shadow-xl shadow-ink/10 sm:rounded-[2rem] sm:p-7 lg:p-9">
+      <div className="overflow-hidden rounded-[1.5rem] bg-[#202b28] p-4 shadow-xl shadow-ink/10 sm:rounded-[1.75rem] sm:p-5 lg:p-6">
         {isLoading ? (
           <div
-            className="space-y-6"
+            className="space-y-4"
             role="status"
             aria-label="Loading GitHub activity"
           >
-            <div className="h-16 animate-pulse rounded-xl bg-white/[0.08]" />
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="h-14 animate-pulse rounded-xl bg-white/[0.08]" />
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {[0, 1, 2, 3].map((item) => (
                 <div
                   key={item}
-                  className="h-24 animate-pulse rounded-xl bg-white/[0.08]"
+                  className="h-20 animate-pulse rounded-xl bg-white/[0.08]"
                 />
               ))}
             </div>
@@ -284,23 +284,23 @@ export function GitHubActivitySection() {
             <button
               type="button"
               onClick={() => setRefreshRequest((request) => request + 1)}
-              className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border border-white/15 px-4 text-sm font-medium text-white transition-colors hover:bg-white/10"
+              className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border border-white/15 px-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
             >
               <RefreshCw aria-hidden="true" size={15} />
               Try again
             </button>
           </div>
         ) : profile ? (
-          <div className="space-y-6">
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-              <div className="flex min-w-0 items-center gap-4">
+          <div className="space-y-4">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div className="flex min-w-0 items-center gap-3">
                 <Image
                   src={profile.avatarUrl}
                   alt={`${profile.login}'s GitHub avatar`}
-                  width={64}
-                  height={64}
+                  width={56}
+                  height={56}
                   unoptimized
-                  className="h-14 w-14 rounded-full border border-white/20 sm:h-16 sm:w-16"
+                  className="h-12 w-12 rounded-full border border-white/20 sm:h-14 sm:w-14"
                 />
                 <div className="min-w-0">
                   <p className="truncate text-lg font-semibold text-white sm:text-xl">
@@ -317,12 +317,12 @@ export function GitHubActivitySection() {
                   </a>
                 </div>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setRefreshRequest((request) => request + 1)}
                   disabled={isRefreshing}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 text-sm font-medium text-white/75 transition-colors hover:bg-white/10 disabled:cursor-wait disabled:opacity-60"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 px-3 text-sm font-medium text-white/75 transition-colors hover:bg-white/10 disabled:cursor-wait disabled:opacity-60"
                 >
                   <RefreshCw
                     aria-hidden="true"
@@ -335,7 +335,7 @@ export function GitHubActivitySection() {
                   href={profile.profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 text-sm font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:bg-highlight"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-white px-3 text-sm font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:bg-highlight"
                 >
                   <Github aria-hidden="true" size={17} />
                   View GitHub Profile
@@ -350,7 +350,7 @@ export function GitHubActivitySection() {
               </p>
             ) : null}
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               <StatCard
                 label="Public repositories"
                 value={profile.publicRepos}
@@ -377,7 +377,7 @@ export function GitHubActivitySection() {
               <ContributionCalendar contributions={data.contributions} />
             ) : (
               <div
-                className="rounded-xl border border-white/10 bg-white/[0.04] p-5 text-sm leading-6 text-white/65 sm:p-6"
+                className="rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm leading-6 text-white/65 sm:p-5"
                 role="status"
               >
                 Contribution activity is temporarily unavailable. The profile and
@@ -386,9 +386,9 @@ export function GitHubActivitySection() {
             )}
 
             <div>
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-lg font-semibold text-white">Recently updated repositories</h3>
+                  <h3 className="text-base font-semibold text-white sm:text-lg">Recently updated repositories</h3>
                   <p className="mt-1 text-sm text-white/50">
                     Latest public projects, sorted by update time
                   </p>
@@ -400,7 +400,7 @@ export function GitHubActivitySection() {
               </div>
 
               {data.repositories.length > 0 ? (
-                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                   {data.repositories.slice(0, 6).map((repository) => (
                     <RepositoryCard key={repository.id} repository={repository} />
                   ))}
@@ -414,7 +414,7 @@ export function GitHubActivitySection() {
           </div>
         ) : null}
       </div>
-      <p className="mt-4 text-xs leading-5 text-muted">
+      <p className="mt-3 text-xs leading-5 text-muted">
         Repository and profile details come from the GitHub REST API. The
         contribution calendar is provided by a public GitHub contribution-data
         service.
