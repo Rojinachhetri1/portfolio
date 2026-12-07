@@ -2,12 +2,14 @@
 
 import {
   ArrowUpRight,
+  BookOpen,
   CalendarDays,
   CircleAlert,
   Github,
   RefreshCw,
   Star,
-  Users,
+  UserRound,
+  UsersRound,
 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -18,6 +20,17 @@ import type {
 } from "@/lib/github";
 
 const refreshIntervalMs = 60 * 60 * 1000;
+const languageColors: Record<string, string> = {
+  "C#": "#178600",
+  CSS: "#663399",
+  HTML: "#e34c26",
+  Java: "#b07219",
+  JavaScript: "#f1e05a",
+  "Jupyter Notebook": "#da5b0b",
+  PHP: "#4f5d95",
+  Python: "#3572a5",
+  TypeScript: "#3178c6",
+};
 
 function groupByWeek(days: ContributionDay[]) {
   const weeks: (ContributionDay | null)[][] = [];
@@ -51,6 +64,10 @@ function formatUpdatedDate(value: string) {
   }).format(new Date(value));
 }
 
+function getLanguageColor(language: string | null) {
+  return language ? languageColors[language] || "#94a3b8" : "#94a3b8";
+}
+
 function StatCard({
   label,
   value,
@@ -62,11 +79,13 @@ function StatCard({
 }) {
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] sm:p-4">
-      <div className="flex items-center justify-between gap-3 text-white/60">
-        <span className="text-xs font-medium sm:text-sm">{label}</span>
-        {icon}
+      <div className="flex items-center justify-between gap-3 text-white/65">
+        <span className="text-xs font-medium leading-5 sm:text-sm">{label}</span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-cyan-200">
+          {icon}
+        </span>
       </div>
-      <p className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+      <p className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">
         {typeof value === "number" ? value.toLocaleString() : value}
       </p>
     </div>
@@ -81,13 +100,15 @@ function ContributionCalendar({
   const weeks = groupByWeek(contributions.days);
 
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
+    <div className="rounded-xl border border-white/10 bg-white/[0.045] p-4 sm:p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+          <p className="text-2xl font-semibold tracking-tight text-white">
             {contributions.total.toLocaleString()}
           </p>
-          <p className="mt-1 text-sm text-white/60">public contributions in the last year</p>
+          <p className="mt-1 text-sm text-white/60">
+            public contributions in {contributions.year}
+          </p>
         </div>
         <span className="inline-flex items-center gap-2 text-xs text-white/50">
           <CalendarDays aria-hidden="true" size={15} />
@@ -98,7 +119,7 @@ function ContributionCalendar({
       <div className="mt-4 overflow-x-auto pb-1">
         <div
           role="grid"
-          aria-label={`Contribution calendar showing ${contributions.total} public contributions in the last year`}
+          aria-label={`Contribution calendar showing ${contributions.total} public contributions in ${contributions.year}`}
           className="mx-auto grid w-max grid-flow-col grid-rows-7 gap-[3px]"
         >
           {weeks.flatMap((week, weekIndex) =>
@@ -145,7 +166,7 @@ function RepositoryCard({ repository }: { repository: GitHubRepository }) {
       href={repository.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex min-h-28 flex-col rounded-xl border border-white/10 bg-white/[0.04] p-3 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline-white sm:p-4"
+      className="group flex min-h-28 flex-col rounded-xl border border-white/10 bg-white/[0.04] p-3 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 sm:p-4"
     >
       <div className="flex items-start justify-between gap-3">
         <h4 className="break-all font-semibold text-white transition-colors group-hover:text-[#b7d9bb]">
@@ -162,7 +183,11 @@ function RepositoryCard({ repository }: { repository: GitHubRepository }) {
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/55">
         <span className="inline-flex items-center gap-1.5">
-          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#9aab9c]" />
+          <span
+            aria-hidden="true"
+            className="h-2.5 w-2.5 rounded-full"
+            style={{ backgroundColor: getLanguageColor(repository.language) }}
+          />
           {repository.language || "Language not specified"}
         </span>
         <span className="inline-flex items-center gap-1">
@@ -254,7 +279,7 @@ export function GitHubActivitySection() {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-[1.5rem] bg-[#202b28] p-4 shadow-xl shadow-ink/10 sm:rounded-[1.75rem] sm:p-4 lg:p-5">
+      <div className="overflow-hidden rounded-[1.5rem] bg-[linear-gradient(135deg,#14202a_0%,#1d2c31_52%,#202b28_100%)] p-4 shadow-xl shadow-ink/10 sm:rounded-[1.75rem] sm:p-4 lg:p-5">
         {isLoading ? (
           <div
             className="space-y-4"
@@ -300,18 +325,19 @@ export function GitHubActivitySection() {
                   width={56}
                   height={56}
                   unoptimized
-                  className="h-12 w-12 rounded-full border border-white/20 sm:h-14 sm:w-14"
+                  className="h-12 w-12 rounded-full border-2 border-white/15 shadow-md shadow-black/20 sm:h-14 sm:w-14"
                 />
                 <div className="min-w-0">
-                  <p className="truncate text-lg font-semibold text-white sm:text-xl">
+                  <p className="truncate text-lg font-semibold tracking-tight text-white sm:text-xl">
                     {profile.name || profile.login}
                   </p>
                   <a
                     href={profile.profileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1.5 text-sm text-white/55 transition-colors hover:text-white"
+                    className="mt-1 inline-flex items-center gap-1.5 text-sm text-white/60 transition-colors hover:text-white"
                   >
+                    <Github aria-hidden="true" size={14} />
                     @{profile.login}
                     <ArrowUpRight aria-hidden="true" size={13} />
                   </a>
@@ -322,7 +348,7 @@ export function GitHubActivitySection() {
                   type="button"
                   onClick={() => setRefreshRequest((request) => request + 1)}
                   disabled={isRefreshing}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 px-3 text-sm font-medium text-white/75 transition-colors hover:bg-white/10 disabled:cursor-wait disabled:opacity-60"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.035] px-3 text-sm font-medium text-white/80 transition duration-200 hover:border-white/25 hover:bg-white/10 disabled:cursor-wait disabled:opacity-60"
                 >
                   <RefreshCw
                     aria-hidden="true"
@@ -335,7 +361,7 @@ export function GitHubActivitySection() {
                   href={profile.profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-white px-3 text-sm font-semibold text-ink transition duration-200 hover:-translate-y-0.5 hover:bg-highlight"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-white px-3 text-sm font-semibold text-ink shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-highlight"
                 >
                   <Github aria-hidden="true" size={17} />
                   View GitHub Profile
@@ -350,24 +376,24 @@ export function GitHubActivitySection() {
               </p>
             ) : null}
 
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               <StatCard
                 label="Public repositories"
                 value={profile.publicRepos}
-                icon={<Github aria-hidden="true" size={16} />}
+                icon={<BookOpen aria-hidden="true" size={16} />}
               />
               <StatCard
                 label="Followers"
                 value={profile.followers}
-                icon={<Users aria-hidden="true" size={16} />}
+                icon={<UsersRound aria-hidden="true" size={16} />}
               />
               <StatCard
                 label="Following"
                 value={profile.following}
-                icon={<Users aria-hidden="true" size={16} />}
+                icon={<UserRound aria-hidden="true" size={16} />}
               />
               <StatCard
-                label="Contributions / year"
+                label="Contributions this year"
                 value={data.contributions?.total ?? "—"}
                 icon={<CalendarDays aria-hidden="true" size={16} />}
               />
@@ -386,17 +412,30 @@ export function GitHubActivitySection() {
             )}
 
             <div>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  <h3 className="text-base font-semibold text-white sm:text-lg">Recently updated repositories</h3>
+                  <h3 className="text-base font-semibold text-white sm:text-lg">
+                    Recently updated repositories
+                  </h3>
                   <p className="mt-1 text-sm text-white/50">
                     Latest public projects, sorted by update time
                   </p>
                 </div>
-                <span className="text-xs text-white/45">
-                  Showing {Math.min(data.repositories.length, 6)} of{" "}
-                  {profile.publicRepos} public repositories
-                </span>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="text-xs text-white/45">
+                    Showing {Math.min(data.repositories.length, 6)} of{" "}
+                    {profile.publicRepos} public repositories
+                  </span>
+                  <a
+                    href={`${profile.profileUrl}?tab=repositories`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-8 items-center gap-1 text-xs font-medium text-cyan-200 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
+                  >
+                    View all repositories
+                    <ArrowUpRight aria-hidden="true" size={13} />
+                  </a>
+                </div>
               </div>
 
               {data.repositories.length > 0 ? (

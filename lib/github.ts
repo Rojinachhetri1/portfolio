@@ -28,6 +28,7 @@ export type GitHubDashboardData = {
   profile: GitHubProfile;
   repositories: GitHubRepository[];
   contributions: {
+    year: number;
     total: number;
     days: ContributionDay[];
   } | null;

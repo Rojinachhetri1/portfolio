@@ -73,7 +73,8 @@ function parseRepositories(value: unknown): GitHubRepository[] {
   });
 }
 
-function parseContributions(value: unknown): {
+function parseContributions(value: unknown, year: number): {
+  year: number;
   total: number;
   days: ContributionDay[];
 } {
@@ -114,12 +115,13 @@ function parseContributions(value: unknown): {
     throw new Error("The contribution service returned no calendar data.");
   }
 
+  const yearTotal = isRecord(value.total) ? value.total[String(year)] : undefined;
   const total =
-    isRecord(value.total) && isNonNegativeInteger(value.total.lastYear)
-      ? value.total.lastYear
+    isNonNegativeInteger(yearTotal)
+      ? yearTotal
       : days.reduce((sum, day) => sum + day.count, 0);
 
-  return { total, days };
+  return { year, total, days };
 }
 
 async function fetchGitHubJson(
@@ -143,10 +145,11 @@ async function fetchGitHubJson(
 
 async function fetchContributionData(
   fetchOptions: RequestInit & { next?: { revalidate: number } },
+  year: number,
 ) {
   try {
     const response = await fetch(
-      `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
+      `https://github-contributions-api.jogruber.de/v4/${username}?y=${year}`,
       fetchOptions,
     );
 
@@ -154,7 +157,7 @@ async function fetchContributionData(
       throw new Error(`Contribution service returned HTTP ${response.status}.`);
     }
 
-    return parseContributions(await response.json());
+    return parseContributions(await response.json(), year);
   } catch (error) {
     console.error("GitHub contribution data is temporarily unavailable.", error);
     return null;
@@ -162,6 +165,7 @@ async function fetchContributionData(
 }
 
 export async function GET() {
+  const year = new Date().getUTCFullYear();
   const fetchOptions = { next: { revalidate: cacheDurationSeconds } };
   try {
     const [profileResponse, repositoryResponse, contributions] = await Promise.all([
@@ -170,7 +174,7 @@ export async function GET() {
         `https://api.github.com/users/${username}/repos?per_page=100&sort=updated`,
         fetchOptions,
       ),
-      fetchContributionData(fetchOptions),
+      fetchContributionData(fetchOptions, year),
     ]);
 
     const result: GitHubDashboardData = {
