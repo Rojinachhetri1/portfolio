@@ -5,7 +5,7 @@ const skillGroups = [
   },
   {
     label: "Frameworks & Libraries",
-    skills: ["Next.js", "React", "Laravel", "Tailwind CSS", "Bootstrap", "FastAPI"],
+    skills: ["Next.js", "React", "Laravel", "Tailwind CSS", "FastAPI"],
   },
   { label: "Database", skills: ["MySQL", "SQLite", "MongoDB"] },
   { label: "Tools", skills: ["Git", "GitHub", "VS Code", "Jupyter Notebook"] },
