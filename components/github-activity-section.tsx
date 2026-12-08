@@ -78,14 +78,14 @@ function StatCard({
   icon: ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] sm:p-4">
+    <div className="rounded-lg border border-white/10 bg-white/[0.04] p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] sm:p-3">
       <div className="flex items-center justify-between gap-3 text-white/65">
-        <span className="text-xs font-medium leading-5 sm:text-sm">{label}</span>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-cyan-200">
+        <span className="text-xs font-medium leading-4 sm:text-xs">{label}</span>
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white/[0.07] text-cyan-200">
           {icon}
         </span>
       </div>
-      <p className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-[1.75rem]">
+      <p className="mt-1.5 text-xl font-semibold tracking-tight text-white sm:text-2xl">
         {typeof value === "number" ? value.toLocaleString() : value}
       </p>
     </div>
@@ -100,13 +100,13 @@ function ContributionCalendar({
   const weeks = groupByWeek(contributions.days);
 
   return (
-    <div className="rounded-xl border border-white/10 bg-white/[0.045] p-4 sm:p-5">
+    <div className="rounded-lg border border-white/10 bg-white/[0.045] p-3">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-2xl font-semibold tracking-tight text-white">
+          <p className="text-xl font-semibold tracking-tight text-white">
             {contributions.total.toLocaleString()}
           </p>
-          <p className="mt-1 text-sm text-white/60">
+          <p className="mt-0.5 text-xs text-white/60">
             public contributions in {contributions.year}
           </p>
         </div>
@@ -136,7 +136,7 @@ function ContributionCalendar({
                 <div
                   key={`empty-${weekIndex}-${dayIndex}`}
                   role="presentation"
-                  className="h-[11px] w-[11px]"
+                  className="h-[9px] w-[9px]"
                 />
               ),
             ),
@@ -166,7 +166,7 @@ function RepositoryCard({ repository }: { repository: GitHubRepository }) {
       href={repository.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex min-h-28 flex-col rounded-xl border border-white/10 bg-white/[0.04] p-3 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200 sm:p-4"
+      className="group flex min-h-24 flex-col rounded-lg border border-white/10 bg-white/[0.04] p-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
     >
       <div className="flex items-start justify-between gap-3">
         <h4 className="break-all font-semibold text-white transition-colors group-hover:text-[#b7d9bb]">
@@ -264,9 +264,9 @@ export function GitHubActivitySection() {
     <section
       id="github"
       aria-labelledby="github-title"
-      className="section-wrap max-w-5xl py-8 sm:py-12"
+      className="section-wrap max-w-4xl py-6 sm:py-8"
     >
-      <div className="mb-6 flex flex-col justify-between gap-4 sm:mb-8 sm:flex-row sm:items-end">
+      <div className="mb-5 flex flex-col justify-between gap-3 sm:mb-6 sm:flex-row sm:items-end">
         <div>
           <p className="eyebrow">02 / Open source</p>
           <h2 id="github-title" className="section-title">
@@ -279,7 +279,7 @@ export function GitHubActivitySection() {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-[1.5rem] bg-[linear-gradient(135deg,#14202a_0%,#1d2c31_52%,#202b28_100%)] p-4 shadow-xl shadow-ink/10 sm:rounded-[1.75rem] sm:p-4 lg:p-5">
+      <div className="overflow-hidden rounded-[1.25rem] bg-[linear-gradient(135deg,#14202a_0%,#1d2c31_52%,#202b28_100%)] p-3 shadow-xl shadow-ink/10 sm:rounded-[1.5rem] sm:p-3">
         {isLoading ? (
           <div
             className="space-y-4"
